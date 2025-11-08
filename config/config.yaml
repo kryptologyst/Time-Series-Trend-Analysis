@@ -1,0 +1,63 @@
+# Configuration file for Time Series Trend Analysis Project
+
+# Data settings
+data:
+  source: "synthetic"  # Options: "synthetic", "yfinance", "file"
+  symbol: "AMZN"  # For yfinance
+  start_date: "2020-01-01"
+  end_date: "2023-01-01"
+  synthetic:
+    length: 1000
+    trend_type: "linear"  # Options: "linear", "quadratic", "exponential"
+    seasonality: true
+    noise_level: 0.1
+    seasonality_period: 12
+
+# Model settings
+models:
+  moving_average:
+    window: 30
+  polynomial:
+    degree: 2
+  arima:
+    order: (1, 1, 1)
+    seasonal_order: (1, 1, 1, 12)
+  prophet:
+    yearly_seasonality: true
+    weekly_seasonality: true
+    daily_seasonality: false
+  lstm:
+    sequence_length: 60
+    hidden_size: 50
+    num_layers: 2
+    dropout: 0.2
+    epochs: 100
+    batch_size: 32
+
+# Visualization settings
+visualization:
+  figure_size: [12, 8]
+  style: "seaborn-v0_8"
+  color_palette: "husl"
+  save_plots: true
+  plot_format: "png"
+  dpi: 300
+
+# Anomaly detection
+anomaly_detection:
+  method: "isolation_forest"  # Options: "isolation_forest", "autoencoder", "statistical"
+  contamination: 0.1
+  random_state: 42
+
+# Logging
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "logs/trend_analysis.log"
+
+# Output settings
+output:
+  results_dir: "results"
+  models_dir: "models"
+  plots_dir: "plots"
+  save_models: true
